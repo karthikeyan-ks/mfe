@@ -1,1 +1,35 @@
+<div style="padding: 20px;">
+  <h1>Shell Application</h1>
+  <p style="color: #666; font-size: 14px;">Communication via Route Parameters</p>
+  
+  <div style="margin-bottom: 20px;">
+    <button (click)="sendMessageToRemote()" 
+            style="padding: 10px 20px; background-color: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 14px;">
+      📤 Send Message to Remote (via Route)
+    </button>
+  </div>
+
+  <div *ngIf="receivedMessages.length > 0" style="margin-top: 20px;">
+    <h3>Received Messages from Remote ({{ receivedMessages.length }})</h3>
+    <div style="border: 1px solid #ddd; border-radius: 4px; max-height: 400px; overflow-y: auto; background: #f9f9f9;">
+      <div *ngFor="let msg of receivedMessages; let i = index" 
+           style="padding: 12px; border-bottom: 1px solid #eee; background: white; margin: 2px;">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <div style="font-weight: bold; color: #007bff; font-size: 16px;">{{ msg.type }}</div>
+          <div style="font-size: 11px; color: #999;">{{ msg.timestamp | date:'HH:mm:ss' }}</div>
+        </div>
+        <div style="font-size: 12px; color: #666; margin-top: 5px;">
+          Source: <strong>{{ msg.source }}</strong>
+        </div>
+        <div style="margin-top: 8px;">
+          <pre style="background: #f5f5f5; padding: 8px; border-radius: 4px; font-size: 12px; margin: 5px 0; overflow-x: auto;">{{ msg.payload | json }}</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div *ngIf="receivedMessages.length === 0" style="margin-top: 20px; padding: 20px; background: #f0f0f0; border-radius: 4px; color: #666;">
+    No messages received yet. Navigate to /dashboard and send a message from the remote app.
+  </div>
+</div>
+
 <router-outlet></router-outlet>
